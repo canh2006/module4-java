@@ -1,0 +1,57 @@
+CREATE DATABASE QuanLyTiemSpa;
+
+	USE QuanLyTiemSpa;
+
+	CREATE TABLE IF NOT EXISTS KhachHang (
+		MaKhachHang INT AUTO_INCREMENT PRIMARY KEY,
+		HoTen VARCHAR(100) NOT NULL,
+		SoDienThoai VARCHAR(15)
+	);
+    USE QuanLyTiemSpa;
+
+CREATE TABLE NhanVien (
+    MaNhanVien INT AUTO_INCREMENT PRIMARY KEY,
+    HoTen VARCHAR(100) NOT NULL
+);
+USE QuanLyTiemSpa;
+   
+CREATE TABLE DichVu (
+    MaDichVu INT AUTO_INCREMENT PRIMARY KEY,
+    TenDichVu VARCHAR(150) NOT NULL,
+    DonGia DECIMAL(12,2),
+    ThoiGianThucHien INT
+);
+USE QuanLyTiemSpa;
+   CREATE TABLE LichHen (
+    MaLichHen INT AUTO_INCREMENT PRIMARY KEY,
+    MaKhachHang INT NOT NULL,
+    MaNhanVien INT NOT NULL,
+    NgayHen DATE NOT NULL,
+    GioBatDau TIME NOT NULL,
+    GioKetThuc TIME NOT NULL,
+    TrangThai VARCHAR(30),
+    GhiChu VARCHAR(255),
+    FOREIGN KEY (MaKhachHang)
+        REFERENCES KhachHang(MaKhachHang),
+    FOREIGN KEY (MaNhanVien)
+        REFERENCES NhanVien(MaNhanVien)
+);
+USE QuanLyTiemSpa;
+CREATE TABLE ChiTietLichHen (
+    MaChiTiet INT AUTO_INCREMENT PRIMARY KEY,
+    MaLichHen INT NOT NULL,
+    MaDichVu INT NOT NULL,
+    DonGia DECIMAL(12,2),
+    FOREIGN KEY (MaLichHen)
+        REFERENCES LichHen(MaLichHen),
+    FOREIGN KEY (MaDichVu)
+        REFERENCES DichVu(MaDichVu)
+);
+SHOW TABLES;
+SELECT * FROM KhachHang;chitietlichhen
+SELECT * FROM LichHen;
+
+SELECT * FROM ChiTietLichHen;
+SELECT * FROM DichVu;
+SELECT * FROM NhanVien;
+
